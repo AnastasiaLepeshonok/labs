@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
+﻿
 namespace Lab6
 {
     public class Employee
@@ -20,6 +17,13 @@ namespace Lab6
         public virtual string GetInfo()
         {
             return $"Должность: {Position}, ФИО: {Name}";
+        }
+
+        public ISalaryStrategy SalaryStrategy { get; set; } = new SberbankStrategy();
+
+        public decimal GetPayout()
+        {
+            return SalaryStrategy.CalculatePayout(MonthlySalary); 
         }
     }
 }
