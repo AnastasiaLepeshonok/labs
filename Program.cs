@@ -6,36 +6,51 @@ class Program
 {
     static void Main()
     {
-        Employee emp = new Employee("Иванов И.И.", "Лаборант", 50000);
+        Employee manager = new Manager(
+            "Петров Иван Васильевич", 45000);
 
-        Console.WriteLine("=== Обычный сотрудник ===");
-        Console.WriteLine(emp.GetInfo());
-        Console.WriteLine($"К выплате ({emp.SalaryStrategy.GetBankName()}): {emp.GetPayout()} руб.\n");
+        Employee engineer = new Engineer(
+            "Иванова Тамара Евгеньевна", 60000);
 
-        emp = new EnglishDecorator(emp, "IELTS", "12.05.2024");
+        Employee scientist = new Scientist(
+            "Сидоров Леонид Аркадьевич", 50000);
 
-        Console.WriteLine("=== Сотрудник со знанием английского ===");
-        Console.WriteLine(emp.GetInfo());
-        Console.WriteLine($"К выплате ({emp.SalaryStrategy.GetBankName()}): {emp.GetPayout()} руб.\n");
+        Console.WriteLine("=== Сотрудники предприятия ===");
 
-        emp = new DegreeDecorator(
-            emp,
-            "Физика",
-            "Квантовые эффекты в наноструктурах",
-            2022
-        );
+        ShowEmployee(manager);
+        ShowEmployee(engineer);
+        ShowEmployee(scientist);
 
-        Console.WriteLine("=== Сотрудник с английским и учёной степенью ===");
-        Console.WriteLine(emp.GetInfo());
-        Console.WriteLine($"К выплате ({emp.SalaryStrategy.GetBankName()}): {emp.GetPayout()} руб.\n");
+        scientist = new EnglishDecorator(
+            scientist, "Экзамен по английскому", "2007");
 
-        emp.SalaryStrategy = new GazprombankStrategy();
+        scientist = new DegreeDecorator(
+            scientist,
+            "Бесполезные исследования, требующие инвестиций",
+            "Влияние фазы луны на способность хомячков к полётам",
+            2015);
 
-        Console.WriteLine("=== Сменили банк ===");
-        Console.WriteLine(emp.GetInfo());
-        Console.WriteLine($"К выплате ({emp.SalaryStrategy.GetBankName()}): {emp.GetPayout()} руб.");
+        Console.WriteLine("\n=== Дополнительные характеристики ===");
+        Console.WriteLine(scientist.GetInfo());
+
+        Console.WriteLine("\n=== Смена банка ===");
+
+        engineer.SalaryStrategy = new GazprombankStrategy();
+
+        ShowEmployee(engineer);
 
         Console.WriteLine("\nНажмите любую клавишу для выхода...");
         Console.ReadKey();
+    }
+
+    static void ShowEmployee(Employee employee)
+    {
+        Console.WriteLine("\n" + employee.GetInfo());
+        Console.WriteLine(
+            $"Базовая зарплата: {employee.MonthlySalary}");
+        Console.WriteLine(
+            $"Банк: {employee.SalaryStrategy.GetBankName()}");
+        Console.WriteLine(
+            $"К выплате: {employee.GetPayout()} руб.");
     }
 }
